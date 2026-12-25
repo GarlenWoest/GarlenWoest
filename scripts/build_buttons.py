@@ -2,7 +2,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BUTTONS = {"linkedin": "LINKEDIN", "projects": "PROJECTS"}
+BUTTONS = {"website": "WEBSITE", "linkedin": "LINKEDIN", "projects": "PROJECTS"}
 THEMES = {
     "dark": dict(bg="#161b22", border="#30363d", text="#c9d1d9", accent="#ffa657"),
     "light": dict(bg="#f6f8fa", border="#d0d7de", text="#24292f", accent="#953800"),
