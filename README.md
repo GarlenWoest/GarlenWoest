@@ -6,7 +6,11 @@
 </a>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/garlenwoest/">
+  <a href="https://garlenwoest.github.io">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/btn-website-dark.svg">
+      <img alt="Website" src="assets/btn-website-light.svg" width="32%">
+    </picture></a>&nbsp;&nbsp;<a href="https://www.linkedin.com/in/garlenwoest/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg">
       <img alt="LinkedIn" src="assets/btn-linkedin-light.svg" width="32%">

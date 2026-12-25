@@ -35,6 +35,7 @@ PROFILE = [
     ("Hobbies", "Soccer, Markets"),
     None,
     ("#", "Contact"),
+    ("Website", "garlenwoest.github.io"),
     ("LinkedIn", "in/garlenwoest"),
     ("GitHub", "GarlenWoest"),
     None,
