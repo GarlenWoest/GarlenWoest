@@ -1,9 +1,14 @@
 {
-  "repos": 7,
-  "contrib": 0,
-  "stars": 1,
-  "followers": 4,
-  "commits": 189,
-  "add": 41121,
-  "dele": 1633
+  "repos": 11,
+  "public": 7,
+  "commits": 2150,
+  "code": {
+    "Python": 245876,
+    "TypeScript": 16615,
+    "CSS": 955,
+    "Shell": 435,
+    "MQL5": 220,
+    "SQL": 266
+  },
+  "tests": 7179
 }

@@ -35,7 +35,7 @@
 <tspan x="22.0" dy="19">:-.-===-.=-::::::.:::::::::....::-=+*=:::-===-:=</tspan>
 <tspan x="22.0" dy="19">--.:==--.::::::..::..:::::.....:::-===++====---+</tspan>
 </text>
-<text x="483.4" y="88.5" class="text">
+<text x="483.4" y="79.0" class="text">
 <tspan x="483.4" dy="0"><tspan class="key">garlen@woest</tspan><tspan class="rule"> -------------------------------------------------</tspan></tspan>
 <tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Host</tspan><tspan class="text">:</tspan><tspan class="rule"> ...................... </tspan><tspan class="val">Case Western Reserve University</tspan></tspan>
 <tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Kernel</tspan><tspan class="text">:</tspan><tspan class="rule"> ....................... </tspan><tspan class="val">Finance &amp; Business Analytics</tspan></tspan>
@@ -45,11 +45,12 @@
 <tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Location</tspan><tspan class="text">:</tspan><tspan class="rule"> ...................... </tspan><tspan class="val">Cleveland, OH | Hamburg, DE</tspan></tspan>
 <tspan x="483.4" dy="19"> </tspan>
 <tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Languages.Programming</tspan><tspan class="text">:</tspan><tspan class="rule"> ......................... </tspan><tspan class="val">Python, SQL</tspan></tspan>
-<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Languages.Tools</tspan><tspan class="text">:</tspan><tspan class="rule"> .... </tspan><tspan class="val">pandas, scikit-learn, DuckDB, Power BI</tspan></tspan>
+<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Languages.Tools</tspan><tspan class="text">:</tspan><tspan class="rule"> .. </tspan><tspan class="val">pandas, scikit-learn, Postgres, Power BI</tspan></tspan>
 <tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Languages.Real</tspan><tspan class="text">:</tspan><tspan class="rule"> ................... </tspan><tspan class="val">German, English, Spanish</tspan></tspan>
 <tspan x="483.4" dy="19"> </tspan>
-<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Focus.Finance</tspan><tspan class="text">:</tspan><tspan class="rule"> ...... </tspan><tspan class="val">Valuation, Credit Risk, Private Equity</tspan></tspan>
+<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Focus.Finance</tspan><tspan class="text">:</tspan><tspan class="rule"> . </tspan><tspan class="val">Valuation, LBO, Credit Risk, Private Equity</tspan></tspan>
 <tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Focus.Data</tspan><tspan class="text">:</tspan><tspan class="rule"> .................... </tspan><tspan class="val">ML, Forecasting, LLM Agents</tspan></tspan>
+<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Workflow</tspan><tspan class="text">:</tspan><tspan class="rule"> .............. </tspan><tspan class="val">AI-assisted coding, automated tests</tspan></tspan>
 <tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Hobbies</tspan><tspan class="text">:</tspan><tspan class="rule"> ................................... </tspan><tspan class="val">Soccer, Markets</tspan></tspan>
 <tspan x="483.4" dy="19"> </tspan>
 <tspan x="483.4" dy="19"><tspan class="rule">- </tspan><tspan class="text">Contact</tspan><tspan class="rule"> ----------------------------------------------------</tspan></tspan>
@@ -58,9 +59,9 @@
 <tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">GitHub</tspan><tspan class="text">:</tspan><tspan class="rule"> ........................................ </tspan><tspan class="val">GarlenWoest</tspan></tspan>
 <tspan x="483.4" dy="19"> </tspan>
 <tspan x="483.4" dy="19"><tspan class="rule">- </tspan><tspan class="text">GitHub Stats</tspan><tspan class="rule"> -----------------------------------------------</tspan></tspan>
-<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Repos</tspan><tspan class="text">:</tspan><tspan class="rule"> ........ </tspan><tspan class="val">7</tspan><tspan class="text"> {</tspan><tspan class="key">Contributed</tspan><tspan class="text">: </tspan><tspan class="val">0</tspan><tspan class="text">}</tspan><tspan class="rule"> | </tspan><tspan class="key">Stars</tspan><tspan class="text">:</tspan><tspan class="rule"> .............. </tspan><tspan class="val">1</tspan></tspan>
-<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Commits</tspan><tspan class="text">:</tspan><tspan class="rule"> ..................... </tspan><tspan class="val">189</tspan><tspan class="rule"> | </tspan><tspan class="key">Followers</tspan><tspan class="text">:</tspan><tspan class="rule"> .......... </tspan><tspan class="val">4</tspan></tspan>
-<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Lines of Code</tspan><tspan class="text">:</tspan><tspan class="rule"> ................ </tspan><tspan class="val">39,488</tspan><tspan class="text"> ( </tspan><tspan class="add">41,121++</tspan><tspan class="text">, </tspan><tspan class="dele">1,633--</tspan><tspan class="text"> )</tspan></tspan>
+<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Repos</tspan><tspan class="text">:</tspan><tspan class="rule"> ............ </tspan><tspan class="val">11</tspan><tspan class="text"> {</tspan><tspan class="key">Public</tspan><tspan class="text">: </tspan><tspan class="val">7</tspan><tspan class="text">}</tspan><tspan class="rule"> | </tspan><tspan class="key">Commits</tspan><tspan class="text">:</tspan><tspan class="rule"> ........ </tspan><tspan class="val">2,150</tspan></tspan>
+<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Lines of Code</tspan><tspan class="text">:</tspan><tspan class="rule"> ........... </tspan><tspan class="val">264,367</tspan><tspan class="rule"> | </tspan><tspan class="key">Tests</tspan><tspan class="text">:</tspan><tspan class="rule"> .......... </tspan><tspan class="val">7,179</tspan></tspan>
+<tspan x="483.4" dy="19"><tspan class="rule">. </tspan><tspan class="key">Counted</tspan><tspan class="text">:</tspan><tspan class="rule"> ......... </tspan><tspan class="val">no data or copies, private repos included</tspan></tspan>
 <tspan x="483.4" dy="19"> </tspan>
 <tspan x="483.4" dy="19"><tspan class="key">&gt;</tspan></tspan>
 </text></svg>
