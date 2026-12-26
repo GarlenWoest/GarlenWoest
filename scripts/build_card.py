@@ -1,19 +1,24 @@
-"""Builds the neofetch-style profile card (dark_mode.svg / light_mode.svg).
+"""Builds the neofetch-style profile card (card-dark.svg / card-light.svg).
 
 Run locally with no token to rebuild layout only, or in GitHub Actions with
-GITHUB_TOKEN (or ACCESS_TOKEN for private repo stats) to refresh live stats.
+GITHUB_TOKEN to count the public repos again. Private repos: assets/private.json.
 Edit PROFILE below to change what the card says.
 """
 import json
 import os
-import time
+import re
+import subprocess
+import tempfile
 import urllib.request
 from html import escape
 from pathlib import Path
 
 USER = "GarlenWoest"
 ROOT = Path(__file__).resolve().parent.parent
-TOKEN = os.environ.get("ACCESS_TOKEN") or os.environ.get("GITHUB_TOKEN")
+TOKEN = os.environ.get("GITHUB_TOKEN")
+# HTML is left out on purpose: most of it is saved test pages, not code
+CODE = {".py": "Python", ".sql": "SQL", ".ts": "TypeScript", ".tsx": "TypeScript",
+        ".js": "JavaScript", ".css": "CSS", ".sh": "Shell", ".mq5": "MQL5"}
 
 # ---- content ---------------------------------------------------------------
 # (key, value) rows; None = blank spacer; ("#", title) = section rule
@@ -27,11 +32,12 @@ PROFILE = [
     ("Location", "Cleveland, OH | Hamburg, DE"),
     None,
     ("Languages.Programming", "Python, SQL"),
-    ("Languages.Tools", "pandas, scikit-learn, DuckDB, Power BI"),
+    ("Languages.Tools", "pandas, scikit-learn, Postgres, Power BI"),
     ("Languages.Real", "German, English, Spanish"),
     None,
-    ("Focus.Finance", "Valuation, Credit Risk, Private Equity"),
+    ("Focus.Finance", "Valuation, LBO, Credit Risk, Private Equity"),
     ("Focus.Data", "ML, Forecasting, LLM Agents"),
+    ("Workflow", "AI-assisted coding, automated tests"),
     ("Hobbies", "Soccer, Markets"),
     None,
     ("#", "Contact"),
@@ -68,39 +74,40 @@ def api(url, data=None):
         return r.status, (json.loads(r.read() or b"null"))
 
 
+def count_repo(name, folder):
+    """Commits, lines of code by language and test functions in one public repo."""
+    run = lambda *a: subprocess.run(a, check=True, capture_output=True, text=True).stdout
+    run("git", "clone", "-q", f"https://github.com/{name}", folder)
+    # the daily commits by the card bot are not my work
+    authors = run("git", "-C", folder, "log", "--format=%an").splitlines()
+    commits = sum("[bot]" not in a for a in authors)
+    code, tests = {}, 0
+    for f in run("git", "-C", folder, "ls-files").splitlines():
+        lang = CODE.get(Path(f).suffix)
+        if not lang:
+            continue
+        text = (Path(folder) / f).read_text(errors="replace")
+        code[lang] = code.get(lang, 0) + sum(1 for l in text.splitlines() if l.strip())
+        tests += len(re.findall(r"^\s*(?:async )?def test_", text, re.M))
+    return commits, code, tests
+
+
 def fetch_stats():
+    """Public repos are counted live, private ones come from assets/private.json."""
     if not TOKEN:
         return None
-    q = """query($login:String!){ user(login:$login){
-      followers{totalCount}
-      repositoriesContributedTo(contributionTypes:[COMMIT,PULL_REQUEST,REPOSITORY]){totalCount}
-      repositories(ownerAffiliations:OWNER, first:100){ totalCount
-        nodes{ nameWithOwner stargazerCount isFork } } } }"""
-    _, d = api("https://api.github.com/graphql",
-               json.dumps({"query": q, "variables": {"login": USER}}).encode())
-    u = d["data"]["user"]
-    repos = u["repositories"]["nodes"]
-    s = dict(repos=u["repositories"]["totalCount"],
-             contrib=u["repositoriesContributedTo"]["totalCount"],
-             stars=sum(r["stargazerCount"] for r in repos),
-             followers=u["followers"]["totalCount"], commits=0, add=0, dele=0)
-    for r in repos:
-        if r["isFork"]:
-            continue
-        url = f"https://api.github.com/repos/{r['nameWithOwner']}/stats/contributors"
-        for _ in range(8):  # GitHub returns 202 while it computes stats
-            try:
-                code, body = api(url)
-            except Exception:
-                code, body = 0, None
-            if code == 200 and isinstance(body, list):
-                for c in body:
-                    if c.get("author") and c["author"]["login"].lower() == USER.lower():
-                        s["commits"] += c["total"]
-                        s["add"] += sum(w["a"] for w in c["weeks"])
-                        s["dele"] += sum(w["d"] for w in c["weeks"])
-                break
-            time.sleep(4)
+    _, repos = api(f"https://api.github.com/users/{USER}/repos?per_page=100&type=owner")
+    repos = [r["full_name"] for r in repos if not r["fork"] and not r["private"]]
+    p = json.loads((ROOT / "assets" / "private.json").read_text())
+    s = dict(repos=len(repos) + p["repos"], public=len(repos), commits=p["commits"],
+             code=dict(p["code"]), tests=p["tests"])
+    with tempfile.TemporaryDirectory() as tmp:
+        for i, name in enumerate(sorted(repos)):
+            c, code, t = count_repo(name, f"{tmp}/{i}")
+            s["commits"] += c
+            s["tests"] += t
+            for k, v in code.items():
+                s["code"][k] = s["code"].get(k, 0) + v
     return s
 
 
@@ -132,28 +139,20 @@ def filled(prefix, value, width):
 
 
 def stat_lines(s):
-    f = lambda v: "--" if v is None else f"{v:,}"
-    k = s or {}
-    repos, contrib, stars = f(k.get("repos")), f(k.get("contrib")), f(k.get("stars"))
-    commits, foll = f(k.get("commits")), f(k.get("followers"))
-    loc = f(None if s is None else s["add"] - s["dele"])
-    add, dele = f(k.get("add")), f(k.get("dele"))
-
-    left = 36                  # width of left half incl. ". "
-    right = WIDTH_CH - left - 3  # after " | "
+    left, right = 36, WIDTH_CH - 36 - 3
     sep = [(" | ", "rule")]
     key = lambda name: [(name, "key"), (":", "text")]
-
-    line1 = (filled([(". ", "rule")] + key("Repos"),
-                    [(repos, "val"), (" {", "text"), ("Contributed", "key"), (": ", "text"),
-                     (contrib, "val"), ("}", "text")], left)
-             + sep + filled(key("Stars"), [(stars, "val")], right))
-    line2 = (filled([(". ", "rule")] + key("Commits"), [(commits, "val")], left)
-             + sep + filled(key("Followers"), [(foll, "val")], right))
-    line3 = filled([(". ", "rule")] + key("Lines of Code"),
-                   [(loc, "val"), (" ( ", "text"), (f"{add}++", "add"), (", ", "text"),
-                    (f"{dele}--", "dele"), (" )", "text")], WIDTH_CH)
-    return [line1, line2, line3]
+    total = sum(s["code"].values())
+    return [
+        filled([(". ", "rule")] + key("Repos"),
+               [(str(s["repos"]), "val"), (" {", "text"), ("Public", "key"), (": ", "text"),
+                (str(s["public"]), "val"), ("}", "text")], left)
+        + sep + filled(key("Commits"), [(f"{s['commits']:,}", "val")], right),
+        filled([(". ", "rule")] + key("Lines of Code"), [(f"{total:,}", "val")], left)
+        + sep + filled(key("Tests"), [(f"{s['tests']:,}", "val")], right),
+        filled([(". ", "rule")] + key("Counted"),
+               [("no data or copies, private repos included", "val")], WIDTH_CH),
+    ]
 
 
 def build(theme, stats):

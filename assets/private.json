@@ -1,0 +1,13 @@
+{
+  "note": "Snapshot of the private repos, counted on 2026-12-26. Code only (no HTML, data or files that also exist in a public repo).",
+  "repos": 4,
+  "commits": 1944,
+  "code": {
+    "Python": 223047,
+    "TypeScript": 16615,
+    "CSS": 955,
+    "Shell": 435,
+    "MQL5": 220
+  },
+  "tests": 6756
+}
